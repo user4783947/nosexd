@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LOVE.EXE 💖</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#090011;
+color:white;
+overflow-x:hidden;
+transition:.4s;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left,#ff00aa33,transparent 30%),
+radial-gradient(circle at bottom right,#8b00ff33,transparent 30%),
+#090011;
+z-index:-2;
+}
+
+/* PARTICLES */
+
+#particles{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+}
+
+.particle{
+position:absolute;
+background:#ff00aa;
+border-radius:50%;
+animation:float linear infinite;
+opacity:.5;
+}
+
+@keyframes float{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-120vh);
+}
+
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(18px);
+background:rgba(255,255,255,.03);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:2000;
+}
+
+.logo{
+font-size:2rem;
+font-family:'Orbitron',sans-serif;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+font-weight:bold;
+animation:glow 2s infinite alternate;
+}
+
+nav button{
+padding:14px 24px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:120px 20px 50px;
+}
+
+.hero h1{
+font-size:5rem;
+font-family:'Orbitron',sans-serif;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:glow 2s infinite alternate;
+}
+
+.hero p{
+margin-top:20px;
+max-width:700px;
+opacity:.8;
+font-size:1.1rem;
+}
+
+.hero button{
+margin-top:30px;
+padding:16px 40px;
+border:none;
+border-radius:16px;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+font-size:1rem;
+transition:.3s;
+}
+
+.hero button:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px #ff00aa;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:50px;
+}
+
+.title{
+text-align:center;
+font-size:2.5rem;
+margin-bottom:50px;
+font-family:'Orbitron',sans-serif;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:24px;
+overflow:hidden;
+backdrop-filter:blur(14px);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 35px rgba(255,0,170,.35);
+}
+
+.card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.price{
+margin:15px 0;
+font-size:1.3rem;
+color:#ff4dc4;
+font-weight:bold;
+}
+
+.buy{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.buy:hover{
+opacity:.85;
+}
+
+/* LIKES */
+
+.likes{
+margin-top:12px;
+cursor:pointer;
+color:#ff7ad9;
+font-size:.95rem;
+}
+
+/* REVIEWS */
+
+.reviews{
+padding:60px 30px;
+}
+
+.review-box{
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+/* CART */
+
+.cart-btn{
+position:fixed;
+right:25px;
+bottom:25px;
+width:70px;
+height:70px;
+border:none;
+border-radius:50%;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+color:white;
+font-size:1.4rem;
+cursor:pointer;
+box-shadow:0 0 25px #ff00aa;
+z-index:3000;
+}
+
+.cart{
+position:fixed;
+top:0;
+right:-420px;
+width:420px;
+height:100vh;
+background:#14001f;
+padding:25px;
+overflow-y:auto;
+transition:.4s;
+z-index:4000;
+border-left:1px solid rgba(255,255,255,.08);
+}
+
+.close-cart{
+position:absolute;
+top:20px;
+right:20px;
+width:35px;
+height:35px;
+border:none;
+border-radius:50%;
+background:red;
+color:white;
+cursor:pointer;
+}
+
+.cart h2{
+margin-bottom:20px;
+font-family:'Orbitron',sans-serif;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px;
+background:rgba(255,255,255,.05);
+border-radius:14px;
+margin-bottom:15px;
+}
+
+.remove{
+background:red;
+border:none;
+padding:8px 12px;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+.total{
+margin-top:20px;
+font-size:1.3rem;
+font-weight:bold;
+color:#ff4dc4;
+}
+
+.checkout-btn{
+margin-top:20px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* CHECKOUT */
+
+.checkout{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:5000;
+}
+
+.checkout-box{
+position:relative;
+width:90%;
+max-width:500px;
+background:#14001f;
+padding:30px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.close-checkout{
+position:absolute;
+top:20px;
+right:20px;
+width:35px;
+height:35px;
+border:none;
+border-radius:50%;
+background:red;
+color:white;
+cursor:pointer;
+}
+
+.checkout-box input,
+.checkout-box select{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+background:#210033;
+color:white;
+}
+
+.pay-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+.payment-message{
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+min-height:20px;
+}
+
+/* ONLINE COUNTER */
+
+.online-counter{
+position:fixed;
+top:100px;
+right:20px;
+background:rgba(255,255,255,.08);
+padding:12px 18px;
+border-radius:14px;
+backdrop-filter:blur(10px);
+z-index:3000;
+}
+
+/* LIVE POPUP */
+
+.live-popup{
+position:fixed;
+bottom:110px;
+left:20px;
+background:#ff00aa;
+padding:14px 18px;
+border-radius:14px;
+opacity:0;
+transition:.4s;
+z-index:6000;
+}
+
+/* OVERDRIVE */
+
+.overdrive-btn{
+position:fixed;
+left:20px;
+bottom:20px;
+padding:14px 20px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#ff0000,#ff00aa);
+color:white;
+font-weight:bold;
+cursor:pointer;
+z-index:5000;
+}
+
+/* LOOTBOX */
+
+.loot-btn{
+position:fixed;
+left:20px;
+bottom:90px;
+padding:14px 20px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#8b00ff,#ff00aa);
+color:white;
+font-weight:bold;
+cursor:pointer;
+z-index:5000;
+}
+
+/* TRACKING */
+
+.tracking-box{
+position:fixed;
+bottom:20px;
+right:110px;
+width:260px;
+background:rgba(255,255,255,.06);
+padding:18px;
+border-radius:20px;
+backdrop-filter:blur(14px);
+display:none;
+z-index:6000;
+}
+
+.track-bar{
+width:100%;
+height:12px;
+background:#220022;
+border-radius:20px;
+overflow:hidden;
+margin:14px 0;
+}
+
+.track-progress{
+width:0%;
+height:100%;
+background:linear-gradient(90deg,#ff00aa,#8b00ff);
+transition:1s;
+}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+top:30px;
+right:30px;
+background:#ff00aa;
+padding:16px 24px;
+border-radius:14px;
+opacity:0;
+transform:translateY(-20px);
+transition:.4s;
+z-index:7000;
+}
+
+.toast.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* OVERDRIVE MODE */
+
+.overdrive{
+animation:shake .1s infinite;
+filter:hue-rotate(50deg) saturate(2);
+}
+
+@keyframes shake{
+
+0%{transform:translate(1px,1px);}
+50%{transform:translate(-1px,-1px);}
+100%{transform:translate(1px,-1px);}
+
+}
+
+@keyframes glow{
+
+from{
+filter:drop-shadow(0 0 10px #ff00aa);
+}
+
+to{
+filter:drop-shadow(0 0 20px #8b00ff);
+}
+
+}
+
+@media(max-width:600px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.cart{
+width:100%;
+}
+
+nav{
+padding:15px 20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<nav>
+
+<div class="logo">
+LOVE.EXE 💖
+</div>
+
+<button onclick="scrollProducts()">
+SHOP NOW
+</button>
+
+</nav>
+
+<div class="online-counter" id="onlineCounter">
+🔥 8,493 personas aumentando su rizz
+</div>
+
+<section class="hero">
+
+<h1>LOVE.EXE</h1>
+
+<p>
+La tienda meme definitiva para subir tu nivel de rizz 😭🔥
+</p>
+
+<button onclick="scrollProducts()">
+Entrar al caos
+</button>
+
+</section>
+
+<section class="products" id="products">
+
+<h2 class="title">
+🔥 Productos Prohibidos
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h2>Poción de Rizz</h2>
+
+<div class="price">$99</div>
+
+<button class="buy"
+onclick="addToCart('Poción de Rizz',99)">
+Comprar
+</button>
+
+<div class="likes"
+onclick="like(this)">
+❤️ 2.3k likes
+</div>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h2>Perfume Anti-Friendzone</h2>
+
+<div class="price">$149</div>
+
+<button class="buy"
+onclick="addToCart('Perfume Anti-Friendzone',149)">
+Comprar
+</button>
+
+<div class="likes"
+onclick="like(this)">
+❤️ 5.1k likes
+</div>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h2>Mouse Seductor RGB</h2>
+
+<div class="price">$79</div>
+
+<button class="buy"
+onclick="addToCart('Mouse Seductor RGB',79)">
+Comprar
+</button>
+
+<div class="likes"
+onclick="like(this)">
+❤️ 7.9k likes
+</div>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="reviews">
+
+<h2 class="title">
+💬 Reviews
+</h2>
+
+<div class="review-box">
+“Compré la Poción de Rizz y ahora hasta mi ex me sigue.” ⭐⭐⭐⭐⭐
+</div>
+
+<div class="review-box">
+“El perfume hizo que me respondieran en menos de 2 horas.” 💀
+</div>
+
+<div class="review-box">
+“10/10 casi me vuelvo influencer.” 🔥
+</div>
+
+</section>
+
+<button class="cart-btn"
+onclick="toggleCart()">
+🛒
+</button>
+
+<div class="cart" id="cart">
+
+<h2>
+🛒 Carrito
+</h2>
+
+<button class="close-cart"
+onclick="toggleCart()">
+✖
+</button>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button class="checkout-btn"
+onclick="openCheckout()">
+Finalizar Compra
+</button>
+
+</div>
+
+<div class="checkout" id="checkout">
+
+<div class="checkout-box">
+
+<h2>💖 Checkout</h2>
+
+<button class="close-checkout"
+onclick="closeCheckout()">
+✖
+</button>
+
+<input type="text"
+id="name"
+placeholder="Nombre">
+
+<input type="email"
+id="email"
+placeholder="Correo">
+
+<select id="method">
+<option value="">Método de pago</option>
+<option>Tarjeta</option>
+<option>PayPal</option>
+<option>3 meses de dignidad</option>
+</select>
+
+<input type="text"
+id="card"
+placeholder="Número secreto gamer">
+
+<button class="pay-btn"
+onclick="payNow()">
+Comprar ahora
+</button>
+
+<div class="payment-message"
+id="paymentMessage"></div>
+
+</div>
+
+</div>
+
+<div class="tracking-box" id="trackingBox">
+
+<h3>📦 Tracking</h3>
+
+<div class="track-bar">
+
+<div class="track-progress"
+id="trackProgress">
+</div>
+
+</div>
+
+<p id="trackingText">
+Preparando paquete...
+</p>
+
+</div>
+
+<div class="live-popup" id="livePopup">
+Kevin compró Poción de Rizz 💖
+</div>
+
+<button class="overdrive-btn"
+onclick="activateOverdrive()">
+⚡ OVERDRIVE
+</button>
+
+<button class="loot-btn"
+onclick="openLootbox()">
+🎁 Lootbox
+</button>
+
+<div class="toast" id="toast">
+Producto agregado 💖
+</div>
+
+<script>
+
+let cart = [];
+let total = 0;
+let cartOpen = false;
+
+/* PARTICLES */
+
+for(let i=0;i<40;i++){
+
+const particle =
+document.createElement('div');
+
+particle.classList.add('particle');
+
+particle.style.left =
+Math.random()*100+'vw';
+
+particle.style.animationDuration =
+5 + Math.random()*10 + 's';
+
+particle.style.opacity =
+Math.random();
+
+particle.style.width =
+particle.style.height =
+5 + Math.random()*10 + 'px';
+
+document.getElementById('particles')
+.appendChild(particle);
+
+}
+
+/* SCROLL */
+
+function scrollProducts(){
+
+document.getElementById('products')
+.scrollIntoView({
+behavior:'smooth'
+});
+
+}
+
+/* CART */
+
+function toggleCart(){
+
+const cartDiv =
+document.getElementById('cart');
+
+if(cartOpen){
+
+cartDiv.style.right = '-420px';
+cartOpen = false;
+
+}else{
+
+cartDiv.style.right = '0';
+cartOpen = true;
+
+}
+
+}
+
+function addToCart(name,price){
+
+cart.push({
+name,
+price
+});
+
+total += price;
+
+renderCart();
+
+showToast();
+
+}
+
+function renderCart(){
+
+const cartItems =
+document.getElementById('cartItems');
+
+cartItems.innerHTML = '';
+
+cart.forEach((item,index)=>{
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<div>
+<strong>${item.name}</strong>
+<p>$${item.price}</p>
+</div>
+
+<button class="remove"
+onclick="removeItem(${index})">
+X
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById('total')
+.innerText = total;
+
+}
+
+function removeItem(index){
+
+total -= cart[index].price;
+
+cart.splice(index,1);
+
+renderCart();
+
+}
+
+/* CHECKOUT */
+
+function openCheckout(){
+
+if(cart.length <= 0){
+
+showPaymentMessage(
+'⚠️ El carrito está vacío.',
+'#ff4d4d'
+);
+
+return;
+}
+
+document.getElementById('checkout')
+.style.display = 'flex';
+
+}
+
+function closeCheckout(){
+
+document.getElementById('checkout')
+.style.display = 'none';
+
+}
+
+function showPaymentMessage(text,color){
+
+const msg =
+document.getElementById('paymentMessage');
+
+msg.innerText = text;
+
+msg.style.color = color;
+
+}
+
+function payNow(){
+
+const name =
+document.getElementById('name').value;
+
+const email =
+document.getElementById('email').value;
+
+const method =
+document.getElementById('method').value;
+
+const card =
+document.getElementById('card').value;
+
+if(name === ''){
+
+showPaymentMessage(
+'⚠️ Falta el nombre.',
+'#ff4d4d'
+);
+
+return;
+}
+
+if(email === ''){
+
+showPaymentMessage(
+'⚠️ Falta el correo.',
+'#ff4d4d'
+);
+
+return;
+}
+
+if(method === ''){
+
+showPaymentMessage(
+'⚠️ Selecciona un método.',
+'#ff4d4d'
+);
+
+return;
+}
+
+if(card === ''){
+
+showPaymentMessage(
+'⚠️ Falta el número secreto gamer.',
+'#ff4d4d'
+);
+
+return;
+}
+
+const btn =
+document.querySelector('.pay-btn');
+
+btn.innerText =
+'Procesando compra...';
+
+btn.disabled = true;
+
+showPaymentMessage(
+'✅ Compra completada. Tu rizz aumentó +500.',
+'#00ff99'
+);
+
+startTracking();
+
+setTimeout(()=>{
+
+cart = [];
+total = 0;
+
+renderCart();
+
+document.getElementById('checkout')
+.style.display = 'none';
+
+document.getElementById('cart')
+.style.right = '-420px';
+
+cartOpen = false;
+
+btn.innerText =
+'Comprar ahora';
+
+btn.disabled = false;
+
+document.getElementById('name').value = '';
+document.getElementById('email').value = '';
+document.getElementById('method').value = '';
+document.getElementById('card').value = '';
+
+showPaymentMessage('','');
+
+},2500);
+
+}
+
+/* TOAST */
+
+function showToast(){
+
+const toast =
+document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(()=>{
+
+toast.classList.remove('show');
+
+},2000);
+
+}
+
+/* LIKES */
+
+function like(el){
+
+let num =
+parseFloat(
+el.innerText.replace(/[^\d.]/g,'')
+);
+
+num += 0.1;
+
+el.innerText =
+'❤️ '+num.toFixed(1)+'k likes';
+
+}
+
+/* ONLINE COUNTER */
+
+let online = 8493;
+
+setInterval(()=>{
+
+online += Math.floor(Math.random()*8);
+
+document.getElementById('onlineCounter')
+.innerText =
+'🔥 '+online+' personas aumentando su rizz';
+
+},3000);
+
+/* LIVE POPUPS */
+
+const fakeMessages = [
+
+'Kevin compró Poción de Rizz 💖',
+'Ana desbloqueó Aura Legendaria ✨',
+'Luis evitó la friendzone 💀',
+'Sofía activó modo seductor 🔥',
+'Mateo ganó +500 aura 😭'
+
+];
+
+setInterval(()=>{
+
+const popup =
+document.getElementById('livePopup');
+
+popup.innerText =
+fakeMessages[
+Math.floor(Math.random()*fakeMessages.length)
+];
+
+popup.style.opacity = '1';
+
+setTimeout(()=>{
+
+popup.style.opacity = '0';
+
+},3000);
+
+},5000);
+
+/* OVERDRIVE */
+
+function activateOverdrive(){
+
+document.body.classList.toggle('overdrive');
+
+showPaymentMessage(
+'⚡ LOVE.EXE OVERDRIVE ACTIVADO',
+'#ff00aa'
+);
+
+}
+
+/* LOOTBOX */
+
+function openLootbox(){
+
+const rewards = [
+
+'+500 Aura 😭',
+'Skin Legendaria 🔥',
+'Friendzone evitada 💀',
+'+1000 Rizz 💖',
+'Modo Sigma desbloqueado 🗿'
+
+];
+
+const reward =
+rewards[
+Math.floor(Math.random()*rewards.length)
+];
+
+alert('🎁 Recompensa: ' + reward);
+
+}
+
+/* TRACKING */
+
+function startTracking(){
+
+const tracking =
+document.getElementById('trackingBox');
+
+const progress =
+document.getElementById('trackProgress');
+
+const text =
+document.getElementById('trackingText');
+
+tracking.style.display = 'block';
+
+let width = 0;
+
+const interval = setInterval(()=>{
+
+width += 20;
+
+progress.style.width =
+width + '%';
+
+if(width === 20){
+
+text.innerText =
+'📦 Saliendo de Rizzlandia';
+
+}
+
+if(width === 40){
+
+text.innerText =
+'🚚 En camino';
+
+}
+
+if(width === 60){
+
+text.innerText =
+'💖 Pasando control de aura';
+
+}
+
+if(width === 80){
+
+text.innerText =
+'🔥 Llegando a tu zona';
+
+}
+
+if(width >= 100){
+
+text.innerText =
+'✅ Pedido entregado';
+
+clearInterval(interval);
+
+}
+
+},1200);
+
+}
+
+</script>
+
+</body>
+</html>
